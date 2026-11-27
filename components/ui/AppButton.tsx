@@ -10,8 +10,8 @@ import {
 } from 'react-native';
 import { colors, radii, spacing, typography } from '@/theme';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'amber' | 'glass' | 'ghost';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonVariant = 'amber' | 'vor' | 'qem' | 'yoNunca' | 'truth' | 'dare' | 'dark' | 'ghost';
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'xl';
 
 interface AppButtonProps {
   onPress: () => void;
@@ -28,7 +28,7 @@ interface AppButtonProps {
 export default function AppButton({
   onPress,
   children,
-  variant = 'primary',
+  variant = 'amber',
   size = 'md',
   disabled = false,
   style,
@@ -43,8 +43,8 @@ export default function AppButton({
       accessibilityRole="button"
       style={({ pressed }) => [
         styles.base,
-        styles[variant],
-        sizeStyles[size],
+        variantContainerStyles[variant],
+        sizeContainerStyles[size],
         pressed && styles.pressed,
         disabled && styles.disabled,
         style,
@@ -53,7 +53,7 @@ export default function AppButton({
       <View style={styles.contentRow}>
         {leftIcon ? <View style={styles.iconMarginRight}>{leftIcon}</View> : null}
         {typeof children === 'string' ? (
-          <Text style={[styles.baseText, textVariantStyles[variant], textStyle]}>
+          <Text style={[styles.baseText, variantTextStyles[variant], sizeTextStyles[size], textStyle]}>
             {children}
           </Text>
         ) : (
@@ -70,8 +70,8 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 44, // Touch target mínimo
     borderCurve: 'continuous',
+    borderBottomWidth: 3, // Efecto arcade / botón físico
   },
   contentRow: {
     flexDirection: 'row',
@@ -85,83 +85,102 @@ const styles = StyleSheet.create({
     marginLeft: spacing.sm,
   },
   pressed: {
-    opacity: 0.85,
-    transform: [{ scale: 0.98 }],
+    transform: [{ scale: 0.97 }, { translateY: 2 }],
+    borderBottomWidth: 1,
+    opacity: 0.9,
   },
   disabled: {
-    opacity: 0.45,
-  },
-  primary: {
-    backgroundColor: colors.vor.primary,
-  },
-  secondary: {
-    backgroundColor: colors.qem.primary,
-  },
-  amber: {
-    backgroundColor: colors.amber,
-  },
-  danger: {
-    backgroundColor: colors.danger,
-  },
-  glass: {
-    backgroundColor: colors.surfaceElevated,
-    borderWidth: 1,
-    borderColor: colors.borderLight,
-  },
-  ghost: {
-    backgroundColor: 'transparent',
+    opacity: 0.4,
+    borderBottomWidth: 1,
   },
   baseText: {
-    fontWeight: '700',
+    fontWeight: '900',
     textAlign: 'center',
+    letterSpacing: 0.2,
   },
 });
 
-const sizeStyles = StyleSheet.create({
+const sizeContainerStyles = StyleSheet.create({
   sm: {
     paddingVertical: 8,
     paddingHorizontal: 16,
-    borderRadius: radii.sm,
     minHeight: 44,
   },
   md: {
     paddingVertical: 14,
     paddingHorizontal: 22,
-    borderRadius: radii.md,
-    minHeight: 48,
+    minHeight: 52,
   },
   lg: {
     paddingVertical: 18,
-    paddingHorizontal: 28,
+    paddingHorizontal: 26,
+    minHeight: 60,
+  },
+  xl: {
+    paddingVertical: 20,
+    paddingHorizontal: 30,
+    minHeight: 68,
     borderRadius: radii.lg,
-    minHeight: 56,
   },
 });
 
-const textVariantStyles = StyleSheet.create({
-  primary: {
-    color: '#FFFFFF',
-    fontSize: 16,
-  },
-  secondary: {
-    color: '#FFFFFF',
-    fontSize: 16,
-  },
+const sizeTextStyles = StyleSheet.create({
+  sm: { fontSize: 14 },
+  md: { fontSize: 16 },
+  lg: { fontSize: 18 },
+  xl: { fontSize: 20 },
+});
+
+const variantContainerStyles = StyleSheet.create({
   amber: {
-    color: '#0B0D14',
-    fontSize: 16,
-    fontWeight: '800',
+    backgroundColor: colors.amber,
+    borderColor: colors.amberDark,
+    boxShadow: '0 6px 18px rgba(255, 184, 0, 0.3)',
   },
-  danger: {
-    color: '#FFFFFF',
-    fontSize: 16,
+  vor: {
+    backgroundColor: colors.vor.primary,
+    borderColor: colors.vor.dark,
+    boxShadow: '0 6px 18px rgba(255, 42, 85, 0.35)',
   },
-  glass: {
-    color: colors.text,
-    fontSize: 15,
+  qem: {
+    backgroundColor: colors.qem.primary,
+    borderColor: colors.qem.dark,
+    boxShadow: '0 6px 18px rgba(139, 92, 246, 0.35)',
+  },
+  yoNunca: {
+    backgroundColor: colors.yoNunca.primary,
+    borderColor: colors.yoNunca.dark,
+    boxShadow: '0 6px 18px rgba(0, 230, 118, 0.35)',
+  },
+  truth: {
+    backgroundColor: colors.vor.truth,
+    borderColor: colors.vor.truthDark,
+    boxShadow: '0 6px 18px rgba(37, 99, 235, 0.35)',
+  },
+  dare: {
+    backgroundColor: colors.vor.dare,
+    borderColor: colors.vor.dareDark,
+    boxShadow: '0 6px 18px rgba(255, 42, 85, 0.35)',
+  },
+  dark: {
+    backgroundColor: colors.surfaceElevated,
+    borderColor: colors.border,
+    borderWidth: 1.5,
+    borderBottomWidth: 3,
   },
   ghost: {
-    color: colors.textSecondary,
-    fontSize: 15,
+    backgroundColor: 'transparent',
+    borderBottomWidth: 0,
   },
+});
+
+const variantTextStyles = StyleSheet.create({
+  amber: { color: '#000000' },
+  vor: { color: '#FFFFFF' },
+  qem: { color: '#FFFFFF' },
+  yoNunca: { color: '#000000' },
+  truth: { color: '#FFFFFF' },
+  dare: { color: '#FFFFFF' },
+  dark: { color: colors.text },
+  ghost: { color: colors.textSecondary },
 });

@@ -63,7 +63,7 @@ export default function QuienEsMasScreen() {
         </View>
 
         {/* Tarjeta de Pregunta */}
-        <GlassCard style={styles.questionCard} glow>
+        <GlassCard style={styles.questionCard} glow glowColor={colors.qem.primary}>
           <Text style={styles.questionCategory}>Pregunta de la ronda:</Text>
           <Text style={styles.questionText}>{currentQuestion}</Text>
 
@@ -79,7 +79,7 @@ export default function QuienEsMasScreen() {
 
         {/* Botón Siguiente Pregunta */}
         <AppButton
-          variant="secondary"
+          variant="qem"
           size="lg"
           onPress={handleNextQuestion}
           style={styles.nextBtn}

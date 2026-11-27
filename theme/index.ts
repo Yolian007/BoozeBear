@@ -1,82 +1,118 @@
 /**
  * BoozeBear Theme & Design Tokens
- * Estilo casual, festivo y moderno (OLED dark night con acentos neón y cerveza).
+ * 
+ * Filosofía Anti-AI-Slop & Design Engineering (Emil Kowalski + Tasteskill):
+ * - Alto contraste optimizado para ambientes oscuros y situaciones de fiesta/borrachera.
+ * - Textos de alta legibilidad legibles a 1-2 metros de distancia.
+ * - Paleta deliberada: Negro azulado profundo de bar (#08090E), ámbar cerveza encendido (#FFB800),
+ *   rojo fuego neón (#FF2A55), púrpura club nocturno (#8B5CF6) y verde absenta radioactivo (#00E676).
+ * - Cero degradados lavados o clichés grisáceos de IA.
  */
 
 export const colors = {
   // Fondos y superficies
-  background: '#0B0D14',
-  surface: '#151926',
-  surfaceElevated: '#1E2436',
-  surfaceGlass: 'rgba(255, 255, 255, 0.06)',
-  border: '#2A324B',
-  borderLight: 'rgba(255, 255, 255, 0.12)',
+  background: '#08090E',       // Noche de bar ultra profunda
+  surface: '#121422',          // Tarjeta sólida con cuerpo
+  surfaceElevated: '#1A1E30',  // Elemento elevado
+  surfaceHighlight: '#242A42', // Superficie para inputs y chips
+  border: '#272D45',           // Borde sutil
+  borderFocus: '#FFB800',      // Borde activo
+  borderLight: 'rgba(255, 255, 255, 0.1)',
 
-  // Texto
+  // Tipografía de alto contraste
   text: '#FFFFFF',
-  textSecondary: '#94A3B8',
-  textMuted: '#64748B',
+  textSecondary: '#CBD5E1',    // Gris claro súper legible en la penumbra
+  textMuted: '#8492A6',        // Texto secundario
 
-  // Colores principales de la marca BoozeBear
-  amber: '#F59E0B',      // Cerveza / Oro
-  amberLight: '#FBBF24',
-  amberDark: '#B45309',
+  // Oro Líquido / Cerveza (Color insignia de BoozeBear)
+  amber: '#FFB800',
+  amberLight: '#FDE68A',
+  amberDark: '#D97706',
+  amberGlow: 'rgba(255, 184, 0, 0.25)',
 
-  // Colores por modo de juego
+  // Verdad o Reto (Rojo Sangre / Pasión)
   vor: {
-    primary: '#FF4757',   // Rojo / Coral fuego (Verdad o Reto)
-    secondary: '#FF6B81',
-    gradient: ['#FF4757', '#FF7F50'] as const,
-    glow: 'rgba(255, 71, 87, 0.3)',
-    truth: '#3B82F6',
-    truthGradient: ['#3B82F6', '#60A5FA'] as const,
-    dare: '#FF4757',
-    dareGradient: ['#FF4757', '#F43F5E'] as const,
-  },
-  qem: {
-    primary: '#8B5CF6',   // Púrpura eléctrico (Quién es más)
-    secondary: '#A78BFA',
-    gradient: ['#8B5CF6', '#6366F1'] as const,
-    glow: 'rgba(139, 92, 246, 0.3)',
-  },
-  yoNunca: {
-    primary: '#10B981',   // Verde menta / veneno (Yo nunca)
-    secondary: '#34D399',
-    gradient: ['#10B981', '#059669'] as const,
-    glow: 'rgba(16, 185, 129, 0.3)',
+    primary: '#FF2A55',
+    secondary: '#FF4E74',
+    dark: '#C81E40',
+    gradient: ['#FF2A55', '#FF4E74'] as const,
+    truth: '#2563EB',
+    truthDark: '#1D4ED8',
+    dare: '#FF2A55',
+    dareDark: '#DC2626',
+    cardBg: '#18121E',
+    border: '#FF2A55',
   },
 
-  // Utilidades
-  success: '#10B981',
+  // Quién es Más (Púrpura Neón / Club)
+  qem: {
+    primary: '#8B5CF6',
+    secondary: '#A855F7',
+    dark: '#6D28D9',
+    gradient: ['#8B5CF6', '#A855F7'] as const,
+    cardBg: '#151326',
+    border: '#8B5CF6',
+  },
+
+  // Yo Nunca Nunca (Verde Veneno / Absenta)
+  yoNunca: {
+    primary: '#00E676',
+    secondary: '#00C853',
+    dark: '#00B859',
+    gradient: ['#00E676', '#00C853'] as const,
+    cardBg: '#0F1A17',
+    border: '#00E676',
+  },
+
+  // Estados
   danger: '#EF4444',
-  cardShadow: 'rgba(0, 0, 0, 0.45)',
+  success: '#10B981',
 };
 
 export const spacing = {
-  xs: 4,
-  sm: 8,
+  xs: 6,
+  sm: 10,
   md: 16,
-  lg: 24,
-  xl: 32,
-  xxl: 40,
+  lg: 22,
+  xl: 30,
+  xxl: 44,
+};
+
+export const radii = {
+  sm: 10,
+  md: 16,
+  lg: 22,
+  xl: 28,
+  full: 9999,
 };
 
 export const typography = {
-  h1: {
-    fontSize: 32,
-    fontWeight: '800' as const,
-    color: colors.text,
+  display: {
+    fontSize: 28,
+    fontWeight: '900' as const,
     letterSpacing: -0.5,
+    color: colors.text,
+  },
+  h1: {
+    fontSize: 24,
+    fontWeight: '800' as const,
+    letterSpacing: -0.3,
+    color: colors.text,
   },
   h2: {
-    fontSize: 24,
-    fontWeight: '700' as const,
-    color: colors.text,
-    letterSpacing: -0.3,
-  },
-  h3: {
     fontSize: 20,
     fontWeight: '700' as const,
+    color: colors.text,
+  },
+  h3: {
+    fontSize: 18,
+    fontWeight: '700' as const,
+    color: colors.text,
+  },
+  partyStatement: {
+    fontSize: 23,
+    fontWeight: '800' as const,
+    lineHeight: 32,
     color: colors.text,
   },
   body: {
@@ -86,7 +122,7 @@ export const typography = {
   },
   bodyBold: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontWeight: '700' as const,
     color: colors.text,
   },
   caption: {
@@ -95,15 +131,7 @@ export const typography = {
   },
   badge: {
     fontSize: 12,
-    fontWeight: '700' as const,
-    letterSpacing: 0.5,
+    fontWeight: '800' as const,
+    letterSpacing: 0.6,
   },
-};
-
-export const radii = {
-  sm: 8,
-  md: 14,
-  lg: 20,
-  xl: 28,
-  full: 9999,
 };

@@ -35,5 +35,8 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# local agents & tooling cache
+.claude/
+
 # app-example
 app-example

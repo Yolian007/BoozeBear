@@ -21,7 +21,7 @@ export default function AppHeader({
   const router = useRouter();
 
   return (
-    <View style={[styles.container, { paddingTop: Math.max(insets.top, 12) }]}>
+    <View style={[styles.container, { paddingTop: Math.max(insets.top, 14) }]}>
       <View style={styles.row}>
         {showBack ? (
           <Pressable
@@ -30,15 +30,23 @@ export default function AppHeader({
             accessibilityRole="button"
             style={({ pressed }) => [styles.backBtn, pressed && styles.pressed]}
           >
-            <Text style={styles.backText}>‹</Text>
+            <Text style={styles.backArrow}>‹</Text>
           </Pressable>
         ) : (
           <View style={styles.placeholder} />
         )}
 
         <View style={styles.titleContainer}>
-          {title ? <Text style={styles.title} numberOfLines={1}>{title}</Text> : null}
-          {subtitle ? <Text style={styles.subtitle} numberOfLines={1}>{subtitle}</Text> : null}
+          {title ? (
+            <Text style={styles.title} numberOfLines={1}>
+              {title}
+            </Text>
+          ) : null}
+          {subtitle ? (
+            <Text style={styles.subtitle} numberOfLines={1}>
+              {subtitle}
+            </Text>
+          ) : null}
         </View>
 
         <View style={styles.rightActionContainer}>
@@ -54,36 +62,39 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     paddingHorizontal: spacing.md,
     paddingBottom: spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255, 255, 255, 0.05)',
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    minHeight: 48,
+    minHeight: 52,
   },
   backBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: radii.full,
+    width: 48,
+    height: 48,
+    borderRadius: radii.md,
     backgroundColor: colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.borderLight,
+    borderCurve: 'continuous',
   },
   pressed: {
     opacity: 0.7,
     transform: [{ scale: 0.95 }],
   },
-  backText: {
+  backArrow: {
     color: colors.text,
-    fontSize: 28,
-    fontWeight: '400',
-    marginTop: -2,
+    fontSize: 32,
+    fontWeight: '300',
+    marginTop: -3,
   },
   placeholder: {
-    width: 44,
-    height: 44,
+    width: 48,
+    height: 48,
   },
   titleContainer: {
     flex: 1,
@@ -91,9 +102,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
   },
   title: {
-    ...typography.h3,
-    fontSize: 18,
-    fontWeight: '700',
+    ...typography.h2,
+    fontSize: 19,
+    fontWeight: '800',
     color: colors.text,
   },
   subtitle: {
@@ -101,7 +112,9 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.amber,
     marginTop: 2,
-    fontWeight: '600',
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
   },
   rightActionContainer: {
     alignItems: 'flex-end',

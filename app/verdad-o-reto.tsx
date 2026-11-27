@@ -97,7 +97,11 @@ export default function VerdadORetoScreen() {
         </View>
 
         {/* Tarjeta de Pregunta / Reto */}
-        <GlassCard style={styles.questionCard} glow={promptType !== 'none'}>
+        <GlassCard
+          style={styles.questionCard}
+          glow={promptType !== 'none'}
+          glowColor={promptType === 'truth' ? colors.vor.truth : promptType === 'dare' ? colors.vor.dare : undefined}
+        >
           <Text style={styles.questionText}>{currentPrompt}</Text>
 
           {/* Castigo si no responde / se raja */}
@@ -111,7 +115,7 @@ export default function VerdadORetoScreen() {
         <View style={styles.actionSection}>
           <View style={styles.choiceRow}>
             <AppButton
-              variant="primary"
+              variant="truth"
               size="lg"
               onPress={handlePickTruth}
               style={[styles.choiceBtn, styles.truthBtn]}
@@ -120,7 +124,7 @@ export default function VerdadORetoScreen() {
             </AppButton>
 
             <AppButton
-              variant="danger"
+              variant="dare"
               size="lg"
               onPress={handlePickDare}
               style={[styles.choiceBtn, styles.dareBtn]}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image, ScrollView } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { colors, radii, spacing, typography } from '@/theme';
 import AppHeader from '@/components/ui/AppHeader';
@@ -9,6 +10,7 @@ import Badge from '@/components/ui/Badge';
 
 export default function InformacionScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
 
   return (
     <View style={styles.container}>
@@ -16,7 +18,10 @@ export default function InformacionScreen() {
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: Math.max(insets.bottom, 24) + spacing.xl },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         {/* Hero con BoozeBearLogo */}

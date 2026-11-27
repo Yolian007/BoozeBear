@@ -25,42 +25,43 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: radii.full,
     alignSelf: 'flex-start',
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderCurve: 'continuous',
   },
   text: {
     ...typography.badge,
     fontSize: 12,
+    fontWeight: '900',
   },
 });
 
 const variantStyles = StyleSheet.create({
   neutral: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderColor: 'rgba(255, 255, 255, 0.15)',
+    backgroundColor: colors.surfaceHighlight,
+    borderColor: colors.borderLight,
   },
   amber: {
-    backgroundColor: 'rgba(245, 158, 11, 0.15)',
-    borderColor: 'rgba(245, 158, 11, 0.4)',
+    backgroundColor: 'rgba(255, 184, 0, 0.15)',
+    borderColor: colors.amber,
   },
   vor: {
-    backgroundColor: 'rgba(255, 71, 87, 0.15)',
-    borderColor: 'rgba(255, 71, 87, 0.4)',
+    backgroundColor: 'rgba(255, 42, 85, 0.18)',
+    borderColor: colors.vor.primary,
   },
   qem: {
-    backgroundColor: 'rgba(139, 92, 246, 0.15)',
-    borderColor: 'rgba(139, 92, 246, 0.4)',
+    backgroundColor: 'rgba(139, 92, 246, 0.18)',
+    borderColor: colors.qem.primary,
   },
   yoNunca: {
-    backgroundColor: 'rgba(16, 185, 129, 0.15)',
-    borderColor: 'rgba(16, 185, 129, 0.4)',
+    backgroundColor: 'rgba(0, 230, 118, 0.15)',
+    borderColor: colors.yoNunca.primary,
   },
 });
 
 const textStyles = StyleSheet.create({
   neutral: { color: colors.textSecondary },
-  amber: { color: colors.amberLight },
+  amber: { color: colors.amber },
   vor: { color: colors.vor.primary },
   qem: { color: colors.qem.secondary },
-  yoNunca: { color: colors.yoNunca.secondary },
+  yoNunca: { color: colors.yoNunca.primary },
 });

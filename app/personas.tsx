@@ -9,6 +9,7 @@ import {
   Image,
   Alert,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppDispatch, useAppSelector } from '@/store';
 import {
   addPlayer,
@@ -25,6 +26,7 @@ const PRESET_CREW = ['Carlos', 'Sofía', 'Mateo', 'Valen', 'Lucas', 'Camila'];
 
 export default function PersonasScreen() {
   const dispatch = useAppDispatch();
+  const insets = useSafeAreaInsets();
   const players = useAppSelector((state) => state.players.players);
   const [name, setName] = useState('');
 
@@ -141,7 +143,10 @@ export default function PersonasScreen() {
         <FlatList
           data={players}
           keyExtractor={(item, index) => `${item}-${index}`}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={[
+            styles.listContent,
+            { paddingBottom: Math.max(insets.bottom, 24) + spacing.xl },
+          ]}
           renderItem={({ item, index }) => (
             <View style={styles.playerCard}>
               <View style={styles.playerInfo}>
@@ -163,7 +168,10 @@ export default function PersonasScreen() {
           )}
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
-              <Text style={styles.emptyEmoji}>🐻🍺</Text>
+              <Image
+                source={require('@/assets/images/bear/AddUser.png')}
+                style={styles.emptyBearImage}
+              />
               <Text style={styles.emptyTitle}>Nadie bebe solo...</Text>
               <Text style={styles.emptyDesc}>
                 Agrega los nombres de tus amigos para que el BoozeBear asigne
@@ -336,8 +344,10 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xxl,
     paddingHorizontal: spacing.lg,
   },
-  emptyEmoji: {
-    fontSize: 54,
+  emptyBearImage: {
+    width: 80,
+    height: 80,
+    resizeMode: 'contain',
     marginBottom: spacing.md,
   },
   emptyTitle: {

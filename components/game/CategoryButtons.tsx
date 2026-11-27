@@ -1,42 +1,49 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet, Image } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { colors, radii, spacing, typography } from '@/theme';
 
 interface GameModeOption {
   title: string;
-  subtitle: string;
+  tagline: string;
   route: '/verdad-o-reto' | '/quien-es-mas' | '/yo-nunca';
-  gradient: readonly [string, string, ...string[]];
-  image: any;
+  themeColor: string;
+  cardBg: string;
   badge: string;
+  badgeBg: string;
+  image: any;
 }
 
 const GAME_MODES: GameModeOption[] = [
   {
     title: 'Verdad o Reto',
-    subtitle: 'Confiesa secretos picantes o cumple retos sin rajarte 🔥',
+    tagline: 'Confesiones sin filtro o penitencias salvajes 🔥',
     route: '/verdad-o-reto',
-    gradient: colors.vor.gradient,
+    themeColor: colors.vor.primary,
+    cardBg: colors.vor.cardBg,
+    badge: 'PICANTE & CAOS',
+    badgeBg: colors.vor.primary,
     image: require('@/assets/images/bear/ImageVerdadoReto.png'),
-    badge: '🔥 El más picante',
   },
   {
     title: 'Quién es más',
-    subtitle: 'Apunten con el dedo sin piedad... ¡el más votado bebe! 👥',
+    tagline: 'Apunten con el dedo... ¡el más votado bebe! 👥',
     route: '/quien-es-mas',
-    gradient: colors.qem.gradient,
+    themeColor: colors.qem.primary,
+    cardBg: colors.qem.cardBg,
+    badge: 'VOTACIÓN A MUERTE',
+    badgeBg: colors.qem.primary,
     image: require('@/assets/images/bear/ImageQuienEsMas.png'),
-    badge: '👥 Cero códigos',
   },
   {
     title: 'Yo nunca nunca',
-    subtitle: 'El clásico de siempre: si lo hiciste en tu vida, ¡bebes! 🍻',
+    tagline: 'El clásico donde todos caen. Si lo hiciste, tomas 🍺',
     route: '/yo-nunca',
-    gradient: colors.yoNunca.gradient,
+    themeColor: colors.yoNunca.primary,
+    cardBg: colors.yoNunca.cardBg,
+    badge: 'SECRETOS & TRAGOS',
+    badgeBg: colors.yoNunca.primary,
     image: require('@/assets/images/bear/ImageYoNunca.png'),
-    badge: '🍺 Trago seguro',
   },
 ];
 
@@ -49,28 +56,41 @@ export default function CategoryButtons() {
         <Pressable
           key={mode.route}
           onPress={() => router.push(mode.route)}
-          style={({ pressed }) => [styles.cardPressable, pressed && styles.cardPressed]}
+          style={({ pressed }) => [
+            styles.card,
+            {
+              backgroundColor: mode.cardBg,
+              borderColor: mode.themeColor,
+            },
+            pressed && styles.cardPressed,
+          ]}
           accessibilityRole="button"
-          accessibilityLabel={mode.title}
+          accessibilityLabel={`Jugar ${mode.title}`}
         >
-          <LinearGradient
-            colors={mode.gradient}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.gradientCard}
-          >
-            <View style={styles.cardContent}>
-              <View style={styles.badgeRow}>
-                <Text style={styles.badgeText}>{mode.badge}</Text>
-              </View>
-              <Text style={styles.title}>{mode.title}</Text>
-              <Text style={styles.subtitle}>{mode.subtitle}</Text>
+          <View style={styles.contentCol}>
+            <View
+              style={[
+                styles.badge,
+                { backgroundColor: mode.badgeBg },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.badgeText,
+                  mode.route === '/yo-nunca' ? styles.badgeTextDark : null,
+                ]}
+              >
+                {mode.badge}
+              </Text>
             </View>
 
-            <View style={styles.imageWrapper}>
-              <Image source={mode.image} style={styles.bearImage} />
-            </View>
-          </LinearGradient>
+            <Text style={styles.title}>{mode.title}</Text>
+            <Text style={styles.tagline}>{mode.tagline}</Text>
+          </View>
+
+          <View style={styles.imageContainer}>
+            <Image source={mode.image} style={styles.bearArt} />
+          </View>
         </Pressable>
       ))}
     </View>
@@ -83,31 +103,28 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     gap: spacing.md,
   },
-  cardPressable: {
-    borderRadius: radii.xl,
-    overflow: 'hidden',
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
-    borderCurve: 'continuous',
-  },
-  cardPressed: {
-    transform: [{ scale: 0.98 }],
-    opacity: 0.92,
-  },
-  gradientCard: {
+  card: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
-    minHeight: 120,
     borderRadius: radii.xl,
+    borderWidth: 2.5,
+    borderCurve: 'continuous',
+    minHeight: 125,
+    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
   },
-  cardContent: {
+  cardPressed: {
+    transform: [{ scale: 0.97 }, { translateY: 2 }],
+    opacity: 0.95,
+  },
+  contentCol: {
     flex: 1,
     paddingRight: spacing.sm,
+    justifyContent: 'center',
   },
-  badgeRow: {
-    backgroundColor: 'rgba(0, 0, 0, 0.25)',
+  badge: {
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: radii.full,
@@ -116,31 +133,37 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     ...typography.badge,
-    color: '#FFFFFF',
     fontSize: 11,
+    fontWeight: '900',
+    color: '#FFFFFF',
+    letterSpacing: 0.8,
+  },
+  badgeTextDark: {
+    color: '#000000',
   },
   title: {
-    ...typography.h3,
+    ...typography.h2,
     fontSize: 22,
-    color: '#FFFFFF',
-    fontWeight: '800',
+    fontWeight: '900',
+    color: colors.text,
     marginBottom: 4,
   },
-  subtitle: {
+  tagline: {
     ...typography.caption,
-    color: 'rgba(255, 255, 255, 0.9)',
+    color: colors.textSecondary,
     fontSize: 13,
-    lineHeight: 17,
+    lineHeight: 18,
+    fontWeight: '500',
   },
-  imageWrapper: {
-    width: 80,
-    height: 80,
+  imageContainer: {
+    width: 84,
+    height: 84,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  bearImage: {
-    width: 78,
-    height: 78,
+  bearArt: {
+    width: 82,
+    height: 82,
     resizeMode: 'contain',
   },
 });

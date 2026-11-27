@@ -63,7 +63,7 @@ export default function YoNuncaScreen() {
         </View>
 
         {/* Tarjeta de Pregunta */}
-        <GlassCard style={styles.questionCard} glow>
+        <GlassCard style={styles.questionCard} glow glowColor={colors.yoNunca.primary}>
           <View style={styles.headerTag}>
             <Text style={styles.headerTagText}>YO NUNCA HE...</Text>
           </View>
@@ -84,7 +84,7 @@ export default function YoNuncaScreen() {
 
         {/* Botón Siguiente Ronda */}
         <AppButton
-          variant="amber"
+          variant="yoNunca"
           size="lg"
           onPress={handleNextPrompt}
           style={styles.nextBtn}
