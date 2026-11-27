@@ -72,7 +72,7 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <Animated.View
-        style={[StyleSheet.absoluteFillObject, { backgroundColor }]}
+        style={[StyleSheet.absoluteFill, { backgroundColor }]}
       />
 
       {/* Botón de agregar jugadores */}
