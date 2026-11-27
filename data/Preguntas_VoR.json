@@ -1,126 +1,41 @@
 {
-    "asksVerdad": [
-    {
-        "name": "¿Cuál es tu mayor miedo? ",
-        "category": "Hot",
-        "id": 1
-      },
-      {
-        "name": "¿Con cuántas personas has estado?",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "¿Qué es la cosa más loca que has buscado en Internet?",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "¿Con quién de esta habitación pasarías una noche?",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "¿Tus padres te han pillado haciéndolo?",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "¿Te has sentido atraído por algún familiar?",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "¿Qué es lo más raro que has hecho estando solo o sola?",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "¿Cuál es tu récord de masturbarte en un día?",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "¿Qué es lo peor que has hecho por amor?",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "¿Cuál es el sitio más raro donde has tenido sexo?",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "¿Qué canción te da vergüenza que te guste?",
-        "category": "Hot",
-        "id": 2
-      }
-    ],
-    "asksReto": [
-      {
-        "name": "Canta una canción de tu artista favorito",
-        "category": "Hot",
-        "id": 1
-      },
-      {
-        "name": "Baila como un robot",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Quitate cuatro prendas de ropa que elijan los demás",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Quedate en ropa interior delante de todos durante 10 minutos",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Llama a tu ex y dile que estas embarazada",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Dile a alguien que te cae mal lo que verdaderamente piensas de él/ella",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Hazte pasar por otra persona durante las siguientes 2 rondas del juego",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Demuestra un talento oculto que tengas",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Pon la foto de perfil de tu ex",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Bebe un sorbo de la parte del cuerpo de otra persona",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Manda un audio a alguien haciendo ver que estás teniendo un orgasmo",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Cuenta un sueño erótico que hayas tenido y que recuerdes",
-        "category": "Hot",
-        "id": 2
-      },
-      {
-        "name": "Dale un beso a otra persona del grupo, en la parte del cuerpo que prefieras",
-        "category": "Hot",
-        "id": 2
-      }
-    ]
+  "asksVerdad": [
+    { "id": 1, "category": "Hot", "name": "¿Cuál es tu mayor miedo inconfesable?" },
+    { "id": 2, "category": "Hot", "name": "¿Con cuántas personas has estado en total?" },
+    { "id": 3, "category": "Hot", "name": "¿Qué es lo más turbio o raro que has buscado en modo incógnito?" },
+    { "id": 4, "category": "Hot", "name": "¿Con quién de este grupo pasarías una noche si nadie se enterara?" },
+    { "id": 5, "category": "Hot", "name": "¿Alguna vez te pillaron en pleno acto tus papás o amigos?" },
+    { "id": 6, "category": "Hot", "name": "¿Cuál ha sido tu peor cita de Tinder o redes sociales?" },
+    { "id": 7, "category": "Hot", "name": "¿Cuál es el lugar más raro o prohibido donde tuviste acción?" },
+    { "id": 8, "category": "Hot", "name": "¿Has revisado el celular de tu pareja a escondidas?" },
+    { "id": 9, "category": "Hot", "name": "¿Qué canción culpable te sabes completa pero te da pena admitir?" },
+    { "id": 10, "category": "Hot", "name": "¿Qué es lo peor que has dicho de alguien en esta habitación a sus espaldas?" },
+    { "id": 11, "category": "Hot", "name": "¿Cuál ha sido la mentira más grande que has dicho para librarte de un plan?" },
+    { "id": 12, "category": "Hot", "name": "¿Alguna vez te gustó el novio o novia de un(a) amigo(a)?" },
+    { "id": 13, "category": "Hot", "name": "¿Has mandado fotos comprometedoras al chat equivocado?" },
+    { "id": 14, "category": "Hot", "name": "¿Cuál es tu fetiche o fantasía secreta que casi nadie sabe?" },
+    { "id": 15, "category": "Hot", "name": "¿Has fingido orgasmos o que te gustaba alguien solo por compromiso?" },
+    { "id": 16, "category": "Hot", "name": "¿Cuál ha sido el oso más grande que has pasado borracho(a)?" },
+    { "id": 17, "category": "Hot", "name": "¿Alguna vez te fuiste sin pagar de algún lado o te robaste algo chiquito?" },
+    { "id": 18, "category": "Hot", "name": "¿Quién de los presentes te parece el más atractivo físicamente?" },
+    { "id": 19, "category": "Hot", "name": "¿Qué ex borrarías de tu historial para siempre si pudieras?" },
+    { "id": 20, "category": "Hot", "name": "¿Has stalkeado a tu ex desde una cuenta secundaria o de un amigo?" }
+  ],
+  "asksReto": [
+    { "id": 101, "category": "Hot", "name": "Canta el coro de tu canción favorita como si estuvieras en una ópera." },
+    { "id": 102, "category": "Hot", "name": "Baila reggaeton con una pared durante 20 segundos sin reírte." },
+    { "id": 103, "category": "Hot", "name": "El grupo elige a quién debes darle un masaje en los hombros durante 1 minuto." },
+    { "id": 104, "category": "Hot", "name": "Envía un mensaje de voz diciendo solo 'Extraño tus caricias' a la 3ra persona en tu WhatsApp." },
+    { "id": 105, "category": "Hot", "name": "Muestra las últimas 5 fotos de tu galería sin ocultar nada." },
+    { "id": 106, "category": "Hot", "name": "Haz 10 flexiones de pecho o tómate 2 tragos seguidos." },
+    { "id": 107, "category": "Hot", "name": "Habla con acento argentino o español durante las siguientes 2 rondas." },
+    { "id": 108, "category": "Hot", "name": "Deja que la persona a tu derecha publique lo que quiera en tus estados de WhatsApp o Instagram." },
+    { "id": 109, "category": "Hot", "name": "Tómate una selfie fea con la persona a tu izquierda y déjala de foto de perfil por 15 minutos." },
+    { "id": 110, "category": "Hot", "name": "Haz de cuenta que estás vendiendo un producto íntimo en televisión." },
+    { "id": 111, "category": "Hot", "name": "Intercambia una prenda de vestir con alguien del grupo." },
+    { "id": 112, "category": "Hot", "name": "Léele en voz alta el último mensaje directo de Instagram que recibiste." },
+    { "id": 113, "category": "Hot", "name": "Hazle una declaración de amor exagerada al jugador que elija el grupo." },
+    { "id": 114, "category": "Hot", "name": "Bebe un trago directo de la copa o vaso de la persona enfrente tuyo." },
+    { "id": 115, "category": "Hot", "name": "Imita a alguien del grupo hasta que los demás adivinen quién es." }
+  ]
 }

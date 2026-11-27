@@ -1,35 +1,24 @@
 {
-    "AsksYoNunca": 
-    [
-        {
-            "name": "He sido infiel",
-            "category": "Nunca",
-            "id": 1
-        },
-    
-        {
-            "name": "Me he drogado",
-            "category": "Nunca",
-            "id": 2
-        },
-    
-        {
-            "name": "He bailado la cucharita",
-            "category": "Nunca",
-            "id": 3
-        
-        },
-        {
-            "name": "He tenido pecueca",
-            "category": "Nunca",
-            "id": 4
-        },
-    
-        {
-            "name": "He bebido",
-            "category": "Nunca",
-            "id": 5
-        }
-    ]
-
+  "AsksYoNunca": [
+    { "id": 1, "category": "Nunca", "name": "Yo nunca he enviado un mensaje atrevido a la persona equivocada." },
+    { "id": 2, "category": "Nunca", "name": "Yo nunca he tenido un 'amigo con derechos'." },
+    { "id": 3, "category": "Nunca", "name": "Yo nunca he besado a alguien cuyo nombre no recordaba al día siguiente." },
+    { "id": 4, "category": "Nunca", "name": "Yo nunca he revisado el celular de mi pareja a escondidas." },
+    { "id": 5, "category": "Nunca", "name": "Yo nunca he fingido estar enfermo para faltar al trabajo o a la universidad por culpa del guayabo/resaca." },
+    { "id": 6, "category": "Nunca", "name": "Yo nunca he vomitado en la casa de un amigo o en un taxi tras una rumba." },
+    { "id": 7, "category": "Nunca", "name": "Yo nunca me he besado con más de dos personas en una sola noche." },
+    { "id": 8, "category": "Nunca", "name": "Yo nunca he stalkeado a la nueva pareja de mi ex." },
+    { "id": 9, "category": "Nunca", "name": "Yo nunca he usado una app de citas solo para que me suban el ego." },
+    { "id": 10, "category": "Nunca", "name": "Yo nunca he nadado desnudo(a) en una piscina o en el mar." },
+    { "id": 11, "category": "Nunca", "name": "Yo nunca he mentido sobre mi edad para conseguir algo." },
+    { "id": 12, "category": "Nunca", "name": "Yo nunca he fingido que me caía bien alguien de este grupo." },
+    { "id": 13, "category": "Nunca", "name": "Yo nunca he hecho el amor en un carro." },
+    { "id": 14, "category": "Nunca", "name": "Yo nunca he borrado mensajes o chats para que mi pareja no los viera." },
+    { "id": 15, "category": "Nunca", "name": "Yo nunca he tenido fantasías con alguien que está en esta habitación." },
+    { "id": 16, "category": "Nunca", "name": "Yo nunca he dicho 'te amo' sin sentirlo de verdad." },
+    { "id": 17, "category": "Nunca", "name": "Yo nunca me he quedado dormido en una discoteca o bar." },
+    { "id": 18, "category": "Nunca", "name": "Yo nunca he sido infiel en una relación seria." },
+    { "id": 19, "category": "Nunca", "name": "Yo nunca he probado comida que se me cayó al piso aplicando la regla de los 5 segundos." },
+    { "id": 20, "category": "Nunca", "name": "Yo nunca he llorado borracho(a) en medio de una fiesta." }
+  ]
 }

@@ -1,185 +1,359 @@
 import React, { useState } from 'react';
 import {
   View,
+  Text,
   StyleSheet,
   TextInput,
-  Text,
   FlatList,
-  TouchableOpacity,
   Pressable,
+  Image,
+  Alert,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useAppDispatch, useAppSelector } from '@/store';
+import {
+  addPlayer,
+  removePlayer,
+  clearPlayers,
+  shufflePlayers,
+} from '@/store/playersSlice';
+import { colors, radii, spacing, typography } from '@/theme';
+import AppHeader from '@/components/ui/AppHeader';
+import AppButton from '@/components/ui/AppButton';
+import Badge from '@/components/ui/Badge';
+
+const PRESET_CREW = ['Carlos', 'Sofía', 'Mateo', 'Valen', 'Lucas', 'Camila'];
 
 export default function PersonasScreen() {
-  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const players = useAppSelector((state) => state.players.players);
   const [name, setName] = useState('');
-  const [savedNames, setSavedNames] = useState<string[]>([]);
 
-  const saveNames = () => {
-    if (name.trim() !== '') {
-      setSavedNames((prev) => [...prev, name.trim()]);
+  const handleAddPlayer = () => {
+    if (name.trim()) {
+      dispatch(addPlayer(name.trim()));
       setName('');
     }
   };
 
-  const removeName = (nameToRemove: string) => {
-    setSavedNames((prev) => {
-      const index = prev.indexOf(nameToRemove);
-      if (index === -1) return prev;
-      const copy = [...prev];
-      copy.splice(index, 1);
-      return copy;
-    });
+  const handleAddPreset = (presetName: string) => {
+    dispatch(addPlayer(presetName));
+  };
+
+  const handleClearAll = () => {
+    if (players.length === 0) return;
+    Alert.alert(
+      'Vaciar grupo',
+      '¿Seguro que quieres borrar a todos los jugadores?',
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Sí, borrar',
+          style: 'destructive',
+          onPress: () => dispatch(clearPlayers()),
+        },
+      ]
+    );
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()}>
-          <Text style={styles.backButton}>← Volver</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerText}>Agregar Jugadores</Text>
-        <View style={{ width: 60 }} />
-      </View>
-
-      {/* Input */}
-      <View style={styles.inputRow}>
-        <TextInput
-          placeholder="Nombre del jugador"
-          placeholderTextColor="#999"
-          onChangeText={setName}
-          value={name}
-          style={styles.input}
-          onSubmitEditing={saveNames}
-        />
-        <Pressable onPress={saveNames} style={styles.addButton}>
-          <Text style={styles.addButtonText}>+</Text>
-        </Pressable>
-      </View>
-
-      {/* Lista de jugadores */}
-      <FlatList
-        data={savedNames}
-        keyExtractor={(_, index) => index.toString()}
-        renderItem={({ item }) => (
-          <View style={styles.nameRow}>
-            <Text style={styles.savedName}>{item}</Text>
-            <TouchableOpacity onPress={() => removeName(item)}>
-              <Text style={styles.removeButton}>✕</Text>
-            </TouchableOpacity>
-          </View>
-        )}
-        contentContainerStyle={styles.listContent}
-        ListEmptyComponent={
-          <Text style={styles.emptyText}>
-            Agrega jugadores para comenzar
-          </Text>
+    <View style={styles.container}>
+      <AppHeader
+        title="El Grupo de Fiesta"
+        subtitle={`${players.length} bebedores registrados`}
+        rightAction={
+          players.length > 0 ? (
+            <Pressable
+              onPress={handleClearAll}
+              style={({ pressed }) => [styles.clearBtn, pressed && styles.pressed]}
+              accessibilityLabel="Vaciar jugadores"
+            >
+              <Text style={styles.clearBtnText}>Vaciar</Text>
+            </Pressable>
+          ) : null
         }
       />
 
-      {/* Contador */}
-      {savedNames.length > 0 && (
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>
-            {savedNames.length} jugador{savedNames.length !== 1 ? 'es' : ''}
-          </Text>
+      <View style={styles.content}>
+        {/* Input para nuevo jugador */}
+        <View style={styles.inputCard}>
+          <View style={styles.inputRow}>
+            <Image
+              source={require('@/assets/images/bear/AddUser.png')}
+              style={styles.inputBearIcon}
+            />
+            <TextInput
+              placeholder="Nombre del bebedor..."
+              placeholderTextColor={colors.textMuted}
+              value={name}
+              onChangeText={setName}
+              onSubmitEditing={handleAddPlayer}
+              returnKeyType="done"
+              style={styles.textInput}
+            />
+            <AppButton
+              variant="amber"
+              size="sm"
+              onPress={handleAddPlayer}
+              disabled={!name.trim()}
+              style={styles.addBtn}
+            >
+              + Añadir
+            </AppButton>
+          </View>
+
+          {/* Sugerencias rápidas si hay pocos jugadores */}
+          {players.length < 4 ? (
+            <View style={styles.presetSection}>
+              <Text style={styles.presetTitle}>Sugerencias rápidas:</Text>
+              <View style={styles.presetRow}>
+                {PRESET_CREW.filter((p) => !players.includes(p))
+                  .slice(0, 4)
+                  .map((preset) => (
+                    <Pressable
+                      key={preset}
+                      onPress={() => handleAddPreset(preset)}
+                      style={({ pressed }) => [
+                        styles.presetChip,
+                        pressed && styles.pressed,
+                      ]}
+                    >
+                      <Text style={styles.presetChipText}>+ {preset}</Text>
+                    </Pressable>
+                  ))}
+              </View>
+            </View>
+          ) : null}
         </View>
-      )}
-    </SafeAreaView>
+
+        {/* Acciones de grupo */}
+        {players.length > 1 ? (
+          <View style={styles.actionsBar}>
+            <Pressable
+              onPress={() => dispatch(shufflePlayers())}
+              style={({ pressed }) => [styles.shuffleBtn, pressed && styles.pressed]}
+            >
+              <Text style={styles.shuffleBtnText}>🔀 Mezclar orden de turnos</Text>
+            </Pressable>
+          </View>
+        ) : null}
+
+        {/* Lista de jugadores */}
+        <FlatList
+          data={players}
+          keyExtractor={(item, index) => `${item}-${index}`}
+          contentContainerStyle={styles.listContent}
+          renderItem={({ item, index }) => (
+            <View style={styles.playerCard}>
+              <View style={styles.playerInfo}>
+                <View style={styles.playerIndex}>
+                  <Text style={styles.playerIndexText}>{index + 1}</Text>
+                </View>
+                <Text style={styles.playerName}>{item}</Text>
+              </View>
+
+              <Pressable
+                onPress={() => dispatch(removePlayer(item))}
+                accessibilityLabel={`Eliminar ${item}`}
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.removeBtn, pressed && styles.pressed]}
+              >
+                <Text style={styles.removeBtnText}>✕</Text>
+              </Pressable>
+            </View>
+          )}
+          ListEmptyComponent={
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyEmoji}>🐻🍺</Text>
+              <Text style={styles.emptyTitle}>Nadie bebe solo...</Text>
+              <Text style={styles.emptyDesc}>
+                Agrega los nombres de tus amigos para que el BoozeBear asigne
+                turnos de Verdad o Reto y Quién es Más automáticamente.
+              </Text>
+            </View>
+          }
+        />
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: colors.background,
   },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    marginBottom: 20,
-    marginTop: 10,
+  content: {
+    flex: 1,
+    paddingHorizontal: spacing.md,
   },
-  backButton: {
-    fontSize: 16,
-    color: '#6a11cb',
-    fontWeight: '600',
+  clearBtn: {
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: radii.sm,
+    backgroundColor: 'rgba(239, 68, 68, 0.15)',
   },
-  headerText: {
-    fontSize: 22,
-    color: '#333',
-    fontWeight: 'bold',
+  clearBtnText: {
+    color: colors.danger,
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  inputCard: {
+    backgroundColor: colors.surface,
+    borderRadius: radii.lg,
+    padding: spacing.md,
+    marginTop: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderCurve: 'continuous',
+    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.25)',
   },
   inputRow: {
     flexDirection: 'row',
-    paddingHorizontal: 20,
-    marginBottom: 20,
-    gap: 10,
+    alignItems: 'center',
+    gap: spacing.sm,
   },
-  input: {
+  inputBearIcon: {
+    width: 28,
+    height: 28,
+    resizeMode: 'contain',
+  },
+  textInput: {
     flex: 1,
-    height: 48,
-    borderColor: '#ddd',
-    borderWidth: 1,
-    padding: 12,
-    borderRadius: 12,
+    height: 44,
+    color: colors.text,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    paddingHorizontal: spacing.sm,
+    backgroundColor: colors.surfaceElevated,
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.borderLight,
   },
-  addButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
-    backgroundColor: '#17B862',
+  addBtn: {
+    paddingHorizontal: 16,
+    minHeight: 44,
+  },
+  presetSection: {
+    marginTop: spacing.md,
+    paddingTop: spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+  },
+  presetTitle: {
+    ...typography.caption,
+    color: colors.textMuted,
+    marginBottom: spacing.xs,
+  },
+  presetRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.xs,
+  },
+  presetChip: {
+    backgroundColor: colors.surfaceElevated,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: radii.full,
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+  },
+  presetChipText: {
+    ...typography.caption,
+    color: colors.amberLight,
+    fontWeight: '600',
+  },
+  actionsBar: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginVertical: spacing.sm,
+  },
+  shuffleBtn: {
+    backgroundColor: colors.surfaceElevated,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: radii.full,
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+  },
+  shuffleBtnText: {
+    ...typography.caption,
+    color: colors.amber,
+    fontWeight: '700',
+  },
+  listContent: {
+    paddingVertical: spacing.sm,
+    gap: spacing.sm,
+  },
+  playerCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.surface,
+    paddingVertical: 12,
+    paddingHorizontal: spacing.md,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderCurve: 'continuous',
+  },
+  playerInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  playerIndex: {
+    width: 28,
+    height: 28,
+    borderRadius: radii.full,
+    backgroundColor: colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  addButtonText: {
-    color: '#fff',
-    fontSize: 24,
-    fontWeight: 'bold',
+  playerIndexText: {
+    color: colors.amber,
+    fontSize: 13,
+    fontWeight: '800',
   },
-  listContent: {
-    paddingHorizontal: 20,
+  playerName: {
+    ...typography.bodyBold,
+    color: colors.text,
+    fontSize: 17,
   },
-  nameRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  removeBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: radii.full,
+    backgroundColor: 'rgba(239, 68, 68, 0.12)',
     alignItems: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    backgroundColor: '#f5f5f5',
-    borderRadius: 10,
-    marginBottom: 8,
+    justifyContent: 'center',
   },
-  savedName: {
-    fontSize: 18,
-    color: '#333',
+  removeBtnText: {
+    color: colors.danger,
+    fontSize: 16,
+    fontWeight: '700',
   },
-  removeButton: {
-    fontSize: 18,
-    color: '#cc0000',
-    fontWeight: 'bold',
+  emptyContainer: {
+    alignItems: 'center',
+    paddingVertical: spacing.xxl,
+    paddingHorizontal: spacing.lg,
   },
-  emptyText: {
+  emptyEmoji: {
+    fontSize: 54,
+    marginBottom: spacing.md,
+  },
+  emptyTitle: {
+    ...typography.h3,
+    color: colors.text,
+    marginBottom: spacing.xs,
+  },
+  emptyDesc: {
+    ...typography.body,
     textAlign: 'center',
-    color: '#999',
-    marginTop: 40,
-    fontSize: 16,
+    color: colors.textSecondary,
+    fontSize: 14,
+    lineHeight: 20,
   },
-  footer: {
-    padding: 16,
-    alignItems: 'center',
-    borderTopWidth: 1,
-    borderTopColor: '#eee',
-  },
-  footerText: {
-    fontSize: 16,
-    color: '#666',
-    fontWeight: '600',
+  pressed: {
+    opacity: 0.7,
+    transform: [{ scale: 0.97 }],
   },
 });

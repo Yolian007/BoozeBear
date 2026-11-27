@@ -1,35 +1,39 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { setupListeners } from '@reduxjs/toolkit/query';
 import { persistReducer, persistStore, Persistor } from 'redux-persist';
-import game from './game';
-
-// Tipo para el estado de la aplicación
-export interface RootState {
-  game: ReturnType<typeof game>; // Ajusta esto dependiendo del tipo del reducer `game`
-}
+import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
+import playersReducer from './playersSlice';
+import gameReducer from './gameSlice';
 
 const persistConfig = {
-  key: 'root',
-  version: 1,
-  storage: AsyncStorage, // Usamos AsyncStorage para la persistencia
+  key: 'boozebear-root-v2',
+  version: 2,
+  storage: AsyncStorage,
+  whitelist: ['players'], // Solo persistimos los jugadores guardados entre sesiones
 };
 
-// Reducer combinado
-const reducer = combineReducers({
-  game, // Reducer `game`
+const rootReducer = combineReducers({
+  players: playersReducer,
+  game: gameReducer,
 });
 
-// Reducer persistido
-const persistedReducer = persistReducer(persistConfig, reducer);
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-// Configuración del store
 export const store = configureStore({
   reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: ['persist/PERSIST', 'persist/REHYDRATE', 'persist/REGISTER'],
+      },
+    }),
 });
 
-// Configuración de los listeners para Redux Query
-setupListeners(store.dispatch);
-
-// Creamos el persistor
 export const persistor: Persistor = persistStore(store);
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
+
+// Hooks tipados para usar en toda la app
+export const useAppDispatch = () => useDispatch<AppDispatch>();
+export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;

@@ -1,163 +1,265 @@
-import React, { useRef, useEffect } from 'react';
+import React from 'react';
 import {
   View,
-  TouchableOpacity,
+  Text,
   StyleSheet,
   Image,
-  Animated,
-  FlatList,
+  ScrollView,
+  Pressable,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { useAppSelector } from '@/store';
+import { colors, radii, spacing, typography } from '@/theme';
 import CategoryButtons from '@/components/game/CategoryButtons';
+import Badge from '@/components/ui/Badge';
 
 export default function HomeScreen() {
   const router = useRouter();
-
-  const imgSources: number[] = [
-    require('../assets/images/bear/BoozeBearLogo.png'),
-    require('../assets/images/bear/ImageQuienEsMas.png'),
-    require('../assets/images/bear/ImageVerdadoReto.png'),
-    require('../assets/images/bear/ImageYoNunca.png'),
-    require('../assets/images/bear/React.png'),
-  ];
-
-  const scrollX = useRef(new Animated.Value(0)).current;
-  const ITEM_WIDTH = 200;
-
-  const renderImg = ({ item, index }: { item: number; index: number }) => {
-    const inputRange = [
-      (index - 1) * ITEM_WIDTH,
-      index * ITEM_WIDTH,
-      (index + 1) * ITEM_WIDTH,
-    ];
-
-    const translateY = scrollX.interpolate({
-      inputRange,
-      outputRange: [0, -60, 0],
-      extrapolate: 'clamp',
-    });
-
-    return (
-      <Animated.View style={{ transform: [{ translateY }] }}>
-        <Image source={item} style={styles.carouselImage} />
-      </Animated.View>
-    );
-  };
-
-  // Animación de fondo con colores cambiantes
-  const colorAnimation = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(colorAnimation, {
-          toValue: 1,
-          duration: 6000,
-          useNativeDriver: false,
-        }),
-        Animated.timing(colorAnimation, {
-          toValue: 0,
-          duration: 6000,
-          useNativeDriver: false,
-        }),
-      ])
-    ).start();
-  }, [colorAnimation]);
-
-  const backgroundColor = colorAnimation.interpolate({
-    inputRange: [0, 0.33, 0.66, 1],
-    outputRange: ['#6a11cb', '#2575fc', '#ff512f', '#f09819'],
-  });
+  const players = useAppSelector((state) => state.players.players);
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <Animated.View
-        style={[StyleSheet.absoluteFill, { backgroundColor }]}
-      />
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Barra superior con Crew / Jugadores */}
+        <View style={styles.topBar}>
+          <View style={styles.brandRow}>
+            <Text style={styles.brandEmoji}>🍻</Text>
+            <View>
+              <Text style={styles.brandName}>BoozeBear</Text>
+              <Text style={styles.brandTagline}>Tu compa de fiesta definitivo</Text>
+            </View>
+          </View>
 
-      {/* Botón de agregar jugadores */}
-      <View style={styles.topBar}>
-        <TouchableOpacity onPress={() => router.push('/personas')}>
-          <Image
-            source={require('../assets/images/bear/AddUser.png')}
-            style={styles.addUserIcon}
-          />
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.contentContainer}>
-        {/* Logo */}
-        <View style={styles.logoContainer}>
-          <Image
-            source={require('../assets/images/bear/BoozeBearLogo.png')}
-            style={styles.logo}
-          />
+          {/* Botón para abrir la pantalla de jugadores */}
+          <Pressable
+            onPress={() => router.push('/personas')}
+            accessibilityRole="button"
+            accessibilityLabel="Gestionar jugadores"
+            style={({ pressed }) => [styles.crewButton, pressed && styles.pressed]}
+          >
+            <Image
+              source={require('@/assets/images/bear/AddUser.png')}
+              style={styles.crewIcon}
+            />
+            <View style={styles.crewCountBadge}>
+              <Text style={styles.crewCountText}>{players.length}</Text>
+            </View>
+          </Pressable>
         </View>
 
-        {/* Carrusel de imágenes */}
-        <View style={styles.carouselContainer}>
-          <Animated.FlatList
-            onScroll={Animated.event(
-              [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-              { useNativeDriver: true }
-            )}
-            data={imgSources}
-            renderItem={renderImg}
-            keyExtractor={(_, index) => index.toString()}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            decelerationRate="fast"
-            snapToInterval={ITEM_WIDTH}
-            snapToAlignment="center"
-            scrollEventThrottle={16}
+        {/* Hero Banner con el Oso Principal */}
+        <View style={styles.heroCard}>
+          <Image
+            source={require('@/assets/images/bear/BoozeBearLogo.png')}
+            style={styles.heroLogo}
           />
+          <View style={styles.heroTextContainer}>
+            <Badge text="¡HOY SE BEBE!" variant="amber" icon="🔥" />
+            <Text style={styles.heroTitle}>¿Listos para romper el hielo?</Text>
+            <Text style={styles.heroSubtitle}>
+              {players.length > 0
+                ? `${players.length} compas listos para el descontrol. ¡Elige un juego!`
+                : 'Agrega a tu grupo de amigos o juega en modo libre.'}
+            </Text>
+          </View>
         </View>
 
-        {/* Botones de categorías */}
+        {/* Sección de Modos de Juego */}
+        <View style={styles.modesHeader}>
+          <Text style={styles.sectionTitle}>Modos de Juego</Text>
+          <Text style={styles.sectionSubtitle}>Selecciona el nivel de peligro 🍺</Text>
+        </View>
+
         <CategoryButtons />
-      </View>
+
+        {/* Acceso a Información y Reglas */}
+        <View style={styles.footerSection}>
+          <Pressable
+            onPress={() => router.push('/informacion')}
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.infoBanner, pressed && styles.pressed]}
+          >
+            <Text style={styles.infoEmoji}>🐻📖</Text>
+            <View style={styles.infoTextContainer}>
+              <Text style={styles.infoTitle}>Reglas de Oro del BoozeBear</Text>
+              <Text style={styles.infoDesc}>Aprende a jugar, penalidades y tips de fiesta</Text>
+            </View>
+            <Text style={styles.infoArrow}>›</Text>
+          </Pressable>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: spacing.xxl,
+  },
   topBar: {
-    marginTop: 10,
-    marginHorizontal: 10,
     flexDirection: 'row',
-    justifyContent: 'flex-end',
-    overflow: 'visible',
-  },
-  addUserIcon: {
-    width: 75,
-    height: 75,
-    resizeMode: 'contain',
-  },
-  contentContainer: {
-    flexDirection: 'column',
     alignItems: 'center',
-    overflow: 'visible',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
   },
-  logoContainer: {
-    height: 250,
-    width: '80%',
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  brandEmoji: {
+    fontSize: 28,
+  },
+  brandName: {
+    ...typography.h3,
+    fontSize: 20,
+    color: colors.text,
+    fontWeight: '800',
+  },
+  brandTagline: {
+    ...typography.caption,
+    color: colors.amber,
+    fontWeight: '600',
+  },
+  crewButton: {
+    position: 'relative',
+    width: 48,
+    height: 48,
+    borderRadius: radii.full,
+    backgroundColor: colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
-    overflow: 'visible',
+    borderWidth: 1.5,
+    borderColor: colors.amber,
+    boxShadow: '0 4px 12px rgba(245, 158, 11, 0.2)',
   },
-  logo: {
-    height: '100%',
-    width: '100%',
+  crewIcon: {
+    width: 32,
+    height: 32,
     resizeMode: 'contain',
   },
-  carouselContainer: {
-    height: 280,
-    paddingTop: 0,
-    overflow: 'visible',
+  crewCountBadge: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    backgroundColor: colors.vor.primary,
+    borderRadius: radii.full,
+    minWidth: 20,
+    height: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+    borderWidth: 1.5,
+    borderColor: colors.background,
   },
-  carouselImage: {
+  crewCountText: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  pressed: {
+    opacity: 0.8,
+    transform: [{ scale: 0.98 }],
+  },
+  heroCard: {
+    marginHorizontal: spacing.md,
+    marginTop: spacing.sm,
+    marginBottom: spacing.lg,
+    backgroundColor: colors.surface,
+    borderRadius: radii.xl,
+    padding: spacing.lg,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+    borderCurve: 'continuous',
+    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)',
+  },
+  heroLogo: {
+    width: 140,
+    height: 140,
     resizeMode: 'contain',
-    width: 200,
-    height: '100%',
+    marginBottom: spacing.md,
+  },
+  heroTextContainer: {
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  heroTitle: {
+    ...typography.h2,
+    textAlign: 'center',
+    color: colors.text,
+    fontSize: 22,
+    marginTop: spacing.xs,
+  },
+  heroSubtitle: {
+    ...typography.body,
+    textAlign: 'center',
+    color: colors.textSecondary,
+    fontSize: 14,
+    paddingHorizontal: spacing.sm,
+  },
+  modesHeader: {
+    paddingHorizontal: spacing.md,
+    marginBottom: spacing.sm,
+  },
+  sectionTitle: {
+    ...typography.h3,
+    color: colors.text,
+    fontSize: 20,
+  },
+  sectionSubtitle: {
+    ...typography.caption,
+    color: colors.textMuted,
+    marginTop: 2,
+  },
+  footerSection: {
+    marginTop: spacing.lg,
+    paddingHorizontal: spacing.md,
+  },
+  infoBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surfaceElevated,
+    padding: spacing.md,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+    borderCurve: 'continuous',
+  },
+  infoEmoji: {
+    fontSize: 28,
+    marginRight: spacing.md,
+  },
+  infoTextContainer: {
+    flex: 1,
+  },
+  infoTitle: {
+    ...typography.bodyBold,
+    color: colors.text,
+    fontSize: 15,
+  },
+  infoDesc: {
+    ...typography.caption,
+    color: colors.textSecondary,
+    marginTop: 2,
+  },
+  infoArrow: {
+    fontSize: 22,
+    color: colors.amber,
+    fontWeight: '700',
+    marginLeft: spacing.sm,
   },
 });
