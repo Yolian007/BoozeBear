@@ -17,10 +17,9 @@ import {
   clearPlayers,
   shufflePlayers,
 } from '@/store/playersSlice';
-import { colors, radii, spacing, typography } from '@/theme';
+import { borderWidths, colors, radii, spacing, typography } from '@/theme';
 import AppHeader from '@/components/ui/AppHeader';
 import AppButton from '@/components/ui/AppButton';
-import Badge from '@/components/ui/Badge';
 
 const PRESET_CREW = ['Carlos', 'Sofía', 'Mateo', 'Valen', 'Lucas', 'Camila'];
 
@@ -68,6 +67,7 @@ export default function PersonasScreen() {
               onPress={handleClearAll}
               style={({ pressed }) => [styles.clearBtn, pressed && styles.pressed]}
               accessibilityLabel="Vaciar jugadores"
+              accessibilityRole="button"
             >
               <Text style={styles.clearBtnText}>Vaciar</Text>
             </Pressable>
@@ -118,6 +118,7 @@ export default function PersonasScreen() {
                         styles.presetChip,
                         pressed && styles.pressed,
                       ]}
+                      accessibilityRole="button"
                     >
                       <Text style={styles.presetChipText}>+ {preset}</Text>
                     </Pressable>
@@ -133,6 +134,7 @@ export default function PersonasScreen() {
             <Pressable
               onPress={() => dispatch(shufflePlayers())}
               style={({ pressed }) => [styles.shuffleBtn, pressed && styles.pressed]}
+              accessibilityRole="button"
             >
               <Text style={styles.shuffleBtnText}>🔀 Mezclar orden de turnos</Text>
             </Pressable>
@@ -195,10 +197,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
   },
   clearBtn: {
-    paddingVertical: 6,
-    paddingHorizontal: 12,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.sm,
     borderRadius: radii.sm,
     backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    borderWidth: borderWidths.sticker,
+    borderColor: colors.danger,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   clearBtnText: {
     color: colors.danger,
@@ -207,13 +213,12 @@ const styles = StyleSheet.create({
   },
   inputCard: {
     backgroundColor: colors.surface,
-    borderRadius: radii.lg,
+    borderRadius: radii.xl,
     padding: spacing.md,
     marginTop: spacing.sm,
-    borderWidth: 1,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.border,
     borderCurve: 'continuous',
-    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.25)',
   },
   inputRow: {
     flexDirection: 'row',
@@ -233,7 +238,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     backgroundColor: colors.surfaceElevated,
     borderRadius: radii.sm,
-    borderWidth: 1,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.borderLight,
   },
   addBtn: {
@@ -243,7 +248,7 @@ const styles = StyleSheet.create({
   presetSection: {
     marginTop: spacing.md,
     paddingTop: spacing.sm,
-    borderTopWidth: 1,
+    borderTopWidth: borderWidths.hairline,
     borderTopColor: colors.border,
   },
   presetTitle: {
@@ -258,11 +263,14 @@ const styles = StyleSheet.create({
   },
   presetChip: {
     backgroundColor: colors.surfaceElevated,
-    paddingHorizontal: 12,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 6,
-    borderRadius: radii.full,
-    borderWidth: 1,
+    borderRadius: radii.sm,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.borderLight,
+    borderCurve: 'continuous',
+    minHeight: 44,
+    justifyContent: 'center',
   },
   presetChipText: {
     ...typography.caption,
@@ -276,11 +284,14 @@ const styles = StyleSheet.create({
   },
   shuffleBtn: {
     backgroundColor: colors.surfaceElevated,
-    paddingHorizontal: 14,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 8,
-    borderRadius: radii.full,
-    borderWidth: 1,
+    borderRadius: radii.md,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.borderLight,
+    borderCurve: 'continuous',
+    minHeight: 44,
+    justifyContent: 'center',
   },
   shuffleBtnText: {
     ...typography.caption,
@@ -299,9 +310,10 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: spacing.md,
     borderRadius: radii.md,
-    borderWidth: 1,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.border,
     borderCurve: 'continuous',
+    minHeight: 56,
   },
   playerInfo: {
     flexDirection: 'row',
@@ -315,6 +327,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: borderWidths.hairline,
+    borderColor: colors.border,
   },
   playerIndexText: {
     color: colors.amber,
@@ -327,12 +341,14 @@ const styles = StyleSheet.create({
     fontSize: 17,
   },
   removeBtn: {
-    width: 36,
-    height: 36,
+    width: 44,
+    height: 44,
     borderRadius: radii.full,
     backgroundColor: 'rgba(239, 68, 68, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: borderWidths.sticker,
+    borderColor: 'rgba(239, 68, 68, 0.35)',
   },
   removeBtnText: {
     color: colors.danger,

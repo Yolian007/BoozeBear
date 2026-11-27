@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { colors, radii, spacing, typography } from '@/theme';
+import { borderWidths, colors, radii, spacing, typography } from '@/theme';
 
 interface AppHeaderProps {
   title?: string;
@@ -11,6 +11,10 @@ interface AppHeaderProps {
   rightAction?: React.ReactNode;
 }
 
+/**
+ * Barra superior minimalista estilo sticker: título centrado,
+ * botón de volver con borde sólido y etiqueta uppercase con tracking.
+ */
 export default function AppHeader({
   title,
   subtitle,
@@ -62,8 +66,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     paddingHorizontal: spacing.md,
     paddingBottom: spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.05)',
+    borderBottomWidth: borderWidths.hairline,
+    borderBottomColor: colors.border,
   },
   row: {
     flexDirection: 'row',
@@ -72,14 +76,14 @@ const styles = StyleSheet.create({
     minHeight: 52,
   },
   backBtn: {
-    width: 48,
-    height: 48,
+    width: 44,
+    height: 44,
     borderRadius: radii.md,
     backgroundColor: colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1.5,
-    borderColor: colors.borderLight,
+    borderWidth: borderWidths.sticker,
+    borderColor: colors.border,
     borderCurve: 'continuous',
   },
   pressed: {
@@ -88,13 +92,13 @@ const styles = StyleSheet.create({
   },
   backArrow: {
     color: colors.text,
-    fontSize: 32,
-    fontWeight: '300',
+    fontSize: 30,
+    fontWeight: '700',
     marginTop: -3,
   },
   placeholder: {
-    width: 48,
-    height: 48,
+    width: 44,
+    height: 44,
   },
   titleContainer: {
     flex: 1,
@@ -104,17 +108,14 @@ const styles = StyleSheet.create({
   title: {
     ...typography.h2,
     fontSize: 19,
-    fontWeight: '800',
     color: colors.text,
   },
   subtitle: {
-    ...typography.caption,
+    ...typography.navLabel,
     fontSize: 12,
+    letterSpacing: 0.6,
     color: colors.amber,
     marginTop: 2,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
   },
   rightActionContainer: {
     alignItems: 'flex-end',

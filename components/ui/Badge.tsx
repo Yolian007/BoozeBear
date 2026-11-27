@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { colors, radii, spacing, typography } from '@/theme';
+import { borderWidths, colors, radii, spacing, typography } from '@/theme';
 
 interface BadgeProps {
   text: string;
@@ -8,6 +8,10 @@ interface BadgeProps {
   icon?: string;
 }
 
+/**
+ * Etiqueta "sticker": radio 12px, borde sólido de 2px,
+ * uppercase con tracking, sin sombra.
+ */
 export default function Badge({ text, variant = 'neutral', icon }: BadgeProps) {
   return (
     <View style={[styles.badge, variantStyles[variant]]}>
@@ -21,17 +25,16 @@ export default function Badge({ text, variant = 'neutral', icon }: BadgeProps) {
 
 const styles = StyleSheet.create({
   badge: {
-    paddingHorizontal: 12,
+    paddingHorizontal: spacing.md,
     paddingVertical: 6,
-    borderRadius: radii.full,
+    borderRadius: radii.sm,
     alignSelf: 'flex-start',
-    borderWidth: 1.5,
+    borderWidth: borderWidths.sticker,
     borderCurve: 'continuous',
   },
   text: {
     ...typography.badge,
     fontSize: 12,
-    fontWeight: '900',
   },
 });
 

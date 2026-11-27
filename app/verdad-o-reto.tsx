@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { nextPlayer } from '@/store/playersSlice';
 import { nextRound } from '@/store/gameSlice';
-import { colors, radii, spacing, typography } from '@/theme';
+import { borderWidths, colors, radii, spacing, typography } from '@/theme';
 import AppHeader from '@/components/ui/AppHeader';
 import AppButton from '@/components/ui/AppButton';
 import GlassCard from '@/components/ui/GlassCard';
@@ -191,12 +191,13 @@ const styles = StyleSheet.create({
   infoBtn: {
     width: 44,
     height: 44,
-    borderRadius: radii.full,
+    borderRadius: radii.md,
     backgroundColor: colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.borderLight,
+    borderWidth: borderWidths.sticker,
+    borderColor: colors.border,
+    borderCurve: 'continuous',
   },
   infoBtnText: {
     color: colors.amber,
@@ -207,10 +208,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: radii.xl,
     padding: spacing.md,
-    borderWidth: 1,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.border,
     borderCurve: 'continuous',
-    boxShadow: '0 6px 20px rgba(0, 0, 0, 0.3)',
   },
   turnHeader: {
     flexDirection: 'row',
@@ -240,10 +240,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   playerLabel: {
-    ...typography.caption,
+    ...typography.navLabel,
+    fontSize: 12,
+    letterSpacing: 0.6,
     color: colors.textSecondary,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
   },
   playerName: {
     ...typography.h2,
@@ -270,8 +270,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(239, 68, 68, 0.12)',
     paddingVertical: 8,
     paddingHorizontal: 16,
-    borderRadius: radii.full,
-    borderWidth: 1,
+    borderRadius: radii.md,
+    borderWidth: borderWidths.sticker,
     borderColor: 'rgba(239, 68, 68, 0.3)',
     alignItems: 'center',
   },
@@ -311,8 +311,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceElevated,
     padding: spacing.md,
     borderRadius: radii.md,
+    borderWidth: borderWidths.sticker,
+    borderColor: colors.border,
+    borderCurve: 'continuous',
     alignItems: 'center',
     marginTop: spacing.sm,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   addPlayersHintText: {
     ...typography.caption,

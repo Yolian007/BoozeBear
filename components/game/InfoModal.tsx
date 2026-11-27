@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Modal, Text, Pressable, StyleSheet, ScrollView } from 'react-native';
-import { colors, radii, spacing, typography } from '@/theme';
+import { borderWidths, colors, radii, spacing, typography } from '@/theme';
 import AppButton from '@/components/ui/AppButton';
 
 interface InfoModalProps {
@@ -11,6 +11,7 @@ interface InfoModalProps {
   tips?: string[];
 }
 
+/** Modal estilo sticker: superficie plana, borde sólido 2px, radio 12px, sin sombras. */
 export default function InfoModal({
   title = '¿Cómo se juega?',
   text,
@@ -85,10 +86,10 @@ const styles = StyleSheet.create({
     maxHeight: '80%',
     backgroundColor: colors.surface,
     borderRadius: radii.xl,
-    borderWidth: 1.5,
-    borderColor: colors.borderLight,
+    borderWidth: borderWidths.sticker,
+    borderColor: colors.border,
+    borderCurve: 'continuous',
     overflow: 'hidden',
-    boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6)',
   },
   header: {
     flexDirection: 'row',
@@ -96,20 +97,24 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderBottomWidth: 1,
+    borderBottomWidth: borderWidths.hairline,
     borderBottomColor: colors.border,
   },
   title: {
     ...typography.h3,
+    flex: 1,
     color: colors.text,
   },
   closeBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: radii.full,
+    width: 44,
+    height: 44,
+    borderRadius: radii.md,
     backgroundColor: colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: borderWidths.sticker,
+    borderColor: colors.border,
+    borderCurve: 'continuous',
   },
   pressed: {
     opacity: 0.7,
@@ -141,14 +146,15 @@ const styles = StyleSheet.create({
   text: {
     ...typography.body,
     color: colors.text,
-    lineHeight: 22,
+    lineHeight: 24,
   },
   tipsSection: {
     marginTop: spacing.sm,
     gap: spacing.sm,
   },
   tipsTitle: {
-    ...typography.bodyBold,
+    ...typography.navLabel,
+    fontSize: 14,
     color: colors.amberLight,
   },
   tipRow: {
@@ -168,7 +174,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     padding: spacing.md,
-    borderTopWidth: 1,
+    borderTopWidth: borderWidths.hairline,
     borderTopColor: colors.border,
     backgroundColor: colors.surface,
   },

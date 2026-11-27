@@ -8,7 +8,7 @@ import {
   StyleProp,
   View,
 } from 'react-native';
-import { colors, radii, spacing, typography } from '@/theme';
+import { borderWidths, colors, radii, spacing } from '@/theme';
 
 export type ButtonVariant = 'amber' | 'vor' | 'qem' | 'yoNunca' | 'truth' | 'dare' | 'dark' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'xl';
@@ -25,6 +25,10 @@ interface AppButtonProps {
   rightIcon?: React.ReactNode;
 }
 
+/**
+ * Botón "sticker": relleno plano + borde sólido de 2px + radio 12px,
+ * sin sombras. Tipografía uppercase 800 con tracking.
+ */
 export default function AppButton({
   onPress,
   children,
@@ -71,7 +75,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderCurve: 'continuous',
-    borderBottomWidth: 3, // Efecto arcade / botón físico
+    borderWidth: borderWidths.sticker,
   },
   contentRow: {
     flexDirection: 'row',
@@ -85,18 +89,17 @@ const styles = StyleSheet.create({
     marginLeft: spacing.sm,
   },
   pressed: {
-    transform: [{ scale: 0.97 }, { translateY: 2 }],
-    borderBottomWidth: 1,
-    opacity: 0.9,
+    transform: [{ scale: 0.97 }, { translateY: 1 }],
+    opacity: 0.92,
   },
   disabled: {
     opacity: 0.4,
-    borderBottomWidth: 1,
   },
   baseText: {
-    fontWeight: '900',
+    fontWeight: '800',
     textAlign: 'center',
-    letterSpacing: 0.2,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6, // 0.0530em
   },
 });
 
@@ -135,42 +138,34 @@ const variantContainerStyles = StyleSheet.create({
   amber: {
     backgroundColor: colors.amber,
     borderColor: colors.amberDark,
-    boxShadow: '0 6px 18px rgba(255, 184, 0, 0.3)',
   },
   vor: {
     backgroundColor: colors.vor.primary,
     borderColor: colors.vor.dark,
-    boxShadow: '0 6px 18px rgba(255, 42, 85, 0.35)',
   },
   qem: {
     backgroundColor: colors.qem.primary,
     borderColor: colors.qem.dark,
-    boxShadow: '0 6px 18px rgba(139, 92, 246, 0.35)',
   },
   yoNunca: {
     backgroundColor: colors.yoNunca.primary,
     borderColor: colors.yoNunca.dark,
-    boxShadow: '0 6px 18px rgba(0, 230, 118, 0.35)',
   },
   truth: {
     backgroundColor: colors.vor.truth,
     borderColor: colors.vor.truthDark,
-    boxShadow: '0 6px 18px rgba(37, 99, 235, 0.35)',
   },
   dare: {
     backgroundColor: colors.vor.dare,
     borderColor: colors.vor.dareDark,
-    boxShadow: '0 6px 18px rgba(255, 42, 85, 0.35)',
   },
   dark: {
     backgroundColor: colors.surfaceElevated,
     borderColor: colors.border,
-    borderWidth: 1.5,
-    borderBottomWidth: 3,
   },
   ghost: {
     backgroundColor: 'transparent',
-    borderBottomWidth: 0,
+    borderColor: colors.borderLight,
   },
 });
 

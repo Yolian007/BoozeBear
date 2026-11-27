@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, ViewStyle, StyleProp } from 'react-native';
-import { colors, radii, spacing } from '@/theme';
+import { borderWidths, colors, radii, spacing } from '@/theme';
 
 interface GlassCardProps {
   children: React.ReactNode;
@@ -11,6 +11,10 @@ interface GlassCardProps {
   glowColor?: string;
 }
 
+/**
+ * Tarjeta "sticker": superficie plana + borde sólido de 2px + radio 12px.
+ * Sin sombras ni efectos de vidrio. `glow` resalta el borde con color.
+ */
 export default function GlassCard({
   children,
   style,
@@ -24,10 +28,7 @@ export default function GlassCard({
       style={[
         styles.card,
         { borderColor },
-        glow && {
-          borderColor: glowColor || colors.amber,
-          boxShadow: `0 8px 30px ${glowColor ? `${glowColor}33` : 'rgba(255, 184, 0, 0.25)'}`,
-        },
+        glow ? { borderColor: glowColor || colors.amber } : null,
         accentColor ? { borderTopWidth: 4, borderTopColor: accentColor } : null,
         style,
       ]}
@@ -42,8 +43,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: radii.xl,
     padding: spacing.lg,
-    borderWidth: 2,
+    borderWidth: borderWidths.sticker,
     borderCurve: 'continuous',
-    boxShadow: '0 12px 35px rgba(0, 0, 0, 0.55)',
   },
 });

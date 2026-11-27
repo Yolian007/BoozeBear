@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useAppSelector } from '@/store';
-import { colors, radii, spacing, typography } from '@/theme';
+import { borderWidths, colors, radii, spacing, typography } from '@/theme';
 import CategoryButtons from '@/components/game/CategoryButtons';
 
 export default function HomeScreen() {
@@ -105,6 +105,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingBottom: spacing.xxl,
+    gap: spacing.md,
   },
   topBar: {
     flexDirection: 'row',
@@ -117,13 +118,15 @@ const styles = StyleSheet.create({
   brandBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: spacing.xs,
     backgroundColor: colors.surfaceElevated,
-    paddingHorizontal: 14,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 8,
-    borderRadius: radii.full,
-    borderWidth: 1.5,
-    borderColor: colors.borderLight,
+    borderRadius: radii.md,
+    borderWidth: borderWidths.sticker,
+    borderColor: colors.border,
+    borderCurve: 'continuous',
+    minHeight: 44,
   },
   brandEmoji: {
     fontSize: 20,
@@ -138,14 +141,15 @@ const styles = StyleSheet.create({
   crewButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: spacing.xs,
     backgroundColor: colors.surfaceElevated,
-    paddingHorizontal: 14,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 8,
-    borderRadius: radii.full,
-    borderWidth: 1.5,
+    borderRadius: radii.md,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.amber,
-    boxShadow: '0 4px 14px rgba(255, 184, 0, 0.25)',
+    borderCurve: 'continuous',
+    minHeight: 44,
   },
   crewIcon: {
     width: 24,
@@ -153,10 +157,10 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   crewLabel: {
-    ...typography.caption,
+    ...typography.navLabel,
     color: colors.text,
-    fontWeight: '800',
     fontSize: 13,
+    letterSpacing: 0.5,
   },
   pressed: {
     opacity: 0.8,
@@ -164,17 +168,14 @@ const styles = StyleSheet.create({
   },
   heroBox: {
     marginHorizontal: spacing.md,
-    marginTop: spacing.sm,
-    marginBottom: spacing.lg,
     backgroundColor: colors.surface,
     borderRadius: radii.xl,
     paddingVertical: spacing.xl,
     paddingHorizontal: spacing.lg,
     alignItems: 'center',
-    borderWidth: 2,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.border,
     borderCurve: 'continuous',
-    boxShadow: '0 12px 30px rgba(0, 0, 0, 0.5)',
   },
   heroLogo: {
     width: 155,
@@ -191,7 +192,6 @@ const styles = StyleSheet.create({
     fontSize: 24,
     textAlign: 'center',
     color: colors.text,
-    fontWeight: '900',
   },
   heroDescription: {
     ...typography.body,
@@ -199,27 +199,22 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.textSecondary,
     lineHeight: 22,
-    marginTop: 4,
     paddingHorizontal: spacing.sm,
   },
   sectionHeading: {
     paddingHorizontal: spacing.md,
-    marginBottom: spacing.sm,
+    gap: 4,
   },
   sectionTitle: {
-    ...typography.h2,
-    fontSize: 22,
-    fontWeight: '900',
-    color: colors.text,
+    ...typography.sectionHeadline,
+    color: colors.amber,
   },
   sectionSub: {
     ...typography.caption,
-    color: colors.amber,
-    marginTop: 2,
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   footerWrap: {
-    marginTop: spacing.lg,
     paddingHorizontal: spacing.md,
   },
   rulesBanner: {
@@ -228,10 +223,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceElevated,
     padding: spacing.md,
     borderRadius: radii.xl,
-    borderWidth: 2,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.borderLight,
     borderCurve: 'continuous',
     gap: spacing.md,
+    minHeight: 44,
   },
   rulesContent: {
     flex: 1,
@@ -246,7 +242,6 @@ const styles = StyleSheet.create({
     ...typography.bodyBold,
     color: colors.text,
     fontSize: 16,
-    fontWeight: '800',
   },
   rulesSub: {
     ...typography.caption,
@@ -255,8 +250,8 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   rulesArrow: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     borderRadius: radii.full,
     backgroundColor: colors.amber,
     alignItems: 'center',

@@ -1,12 +1,19 @@
 /**
  * BoozeBear Theme & Design Tokens
- * 
+ *
  * Filosofía Anti-AI-Slop & Design Engineering (Emil Kowalski + Tasteskill):
+ * - Paleta original BoozeBear conservada: Negro azulado profundo de bar (#08090E),
+ *   ámbar cerveza encendido (#FFB800), rojo fuego neón (#FF2A55),
+ *   púrpura club nocturno (#8B5CF6), verde absenta radioactivo (#00E676),
+ *   azul verdad (#2563EB), rojo peligro (#EF4444) y verde éxito (#10B981).
+ * - Sistema de diseño "sticker" (basado en la referencia de diseño adjunta):
+ *   esquinas redondeadas de 12px, bordes sólidos de 2px en color o claro,
+ *   rellenos planos SIN sombras ni gradientes, tipografía redondeada pesada,
+ *   etiquetas uppercase de 15px con tracking 0.053em, peso 500 para cuerpo
+ *   y 700-900 para titulares, escala de espaciado base 4px, densidad cómoda.
  * - Alto contraste optimizado para ambientes oscuros y situaciones de fiesta/borrachera.
  * - Textos de alta legibilidad legibles a 1-2 metros de distancia.
- * - Paleta deliberada: Negro azulado profundo de bar (#08090E), ámbar cerveza encendido (#FFB800),
- *   rojo fuego neón (#FF2A55), púrpura club nocturno (#8B5CF6) y verde absenta radioactivo (#00E676).
- * - Cero degradados lavados o clichés grisáceos de IA.
+ * - Áreas táctiles mínimas de 44x44 dp.
  */
 
 export const colors = {
@@ -69,45 +76,92 @@ export const colors = {
   success: '#10B981',
 };
 
+/**
+ * Escala de espaciado base 4px (densidad cómoda).
+ * Alias compatibles con la escala previa + nombres de la referencia.
+ */
 export const spacing = {
-  xs: 6,
-  sm: 10,
-  md: 16,
-  lg: 22,
-  xl: 30,
-  xxl: 44,
+  unit: 4,
+  xs: 8,   // 8
+  sm: 12,  // 12
+  md: 16,  // 16
+  lg: 24,  // 24
+  xl: 32,  // 32
+  xxl: 48, // 48
+  xxxl: 64, // 64
+  // Alias explícitos de la referencia
+  s8: 8,
+  s12: 12,
+  s16: 16,
+  s24: 24,
+  s32: 32,
+  s40: 40,
+  s48: 48,
+  s64: 64,
+  s80: 80,
+  s96: 96,
 };
 
+/**
+ * Esquinas redondeadas de 12px para botones, tarjetas, pills y nav items.
+ * No usar esquinas afiladas; `full` solo para elementos circulares.
+ */
 export const radii = {
-  sm: 10,
-  md: 16,
-  lg: 22,
-  xl: 28,
+  sm: 12,
+  md: 12,
+  lg: 12,
+  xl: 12,
   full: 9999,
 };
 
+/** Grosor de bordes sticker. */
+export const borderWidths = {
+  hairline: 1,
+  sticker: 2,
+};
+
+/**
+ * Escala tipográfica. Peso 500 cuerpo + 700-900 titulares,
+ * titulares con letter-spacing negativo, labels uppercase con tracking.
+ */
 export const typography = {
   display: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: '900' as const,
-    letterSpacing: -0.5,
+    letterSpacing: -0.64, // -0.0200em
     color: colors.text,
   },
   h1: {
     fontSize: 24,
     fontWeight: '800' as const,
-    letterSpacing: -0.3,
+    letterSpacing: -0.48,
     color: colors.text,
   },
   h2: {
     fontSize: 20,
     fontWeight: '700' as const,
+    letterSpacing: -0.2,
     color: colors.text,
   },
   h3: {
     fontSize: 18,
     fontWeight: '700' as const,
     color: colors.text,
+  },
+  /** Titular de sección: color de acento de marca (como el verde de la referencia). */
+  sectionHeadline: {
+    fontSize: 22,
+    fontWeight: '900' as const,
+    letterSpacing: -0.44,
+    color: colors.amber,
+  },
+  /** Etiqueta uppercase 15px con tracking 0.053em para nav, badges y pills. */
+  navLabel: {
+    fontSize: 15,
+    fontWeight: '700' as const,
+    letterSpacing: 0.8, // 0.0530em
+    textTransform: 'uppercase' as const,
+    color: colors.textSecondary,
   },
   partyStatement: {
     fontSize: 23,
@@ -116,22 +170,25 @@ export const typography = {
     color: colors.text,
   },
   body: {
-    fontSize: 16,
+    fontSize: 17,
+    fontWeight: '500' as const,
     color: colors.textSecondary,
-    lineHeight: 22,
+    lineHeight: 24, // ~1.41
   },
   bodyBold: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '700' as const,
     color: colors.text,
   },
   caption: {
     fontSize: 13,
+    fontWeight: '500' as const,
     color: colors.textMuted,
   },
   badge: {
     fontSize: 12,
     fontWeight: '800' as const,
-    letterSpacing: 0.6,
+    letterSpacing: 0.6, // 0.0530em
+    textTransform: 'uppercase' as const,
   },
 };

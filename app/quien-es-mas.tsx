@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, Image, Pressable, ScrollView } from 'react-native';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { nextRound } from '@/store/gameSlice';
-import { colors, radii, spacing, typography } from '@/theme';
+import { borderWidths, colors, radii, spacing, typography } from '@/theme';
 import AppHeader from '@/components/ui/AppHeader';
 import AppButton from '@/components/ui/AppButton';
 import GlassCard from '@/components/ui/GlassCard';
@@ -120,12 +120,13 @@ const styles = StyleSheet.create({
   infoBtn: {
     width: 44,
     height: 44,
-    borderRadius: radii.full,
+    borderRadius: radii.md,
     backgroundColor: colors.surfaceElevated,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.borderLight,
+    borderWidth: borderWidths.sticker,
+    borderColor: colors.border,
+    borderCurve: 'continuous',
   },
   infoBtnText: {
     color: colors.amber,
@@ -138,7 +139,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     padding: spacing.md,
     borderRadius: radii.xl,
-    borderWidth: 1,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.border,
     borderCurve: 'continuous',
     gap: spacing.md,
@@ -171,12 +172,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   questionCategory: {
-    ...typography.caption,
+    ...typography.navLabel,
+    fontSize: 12,
+    letterSpacing: 0.8,
     color: colors.qem.secondary,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
     marginBottom: spacing.sm,
-    fontWeight: '700',
   },
   questionText: {
     ...typography.h2,
@@ -193,8 +193,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(139, 92, 246, 0.15)',
     paddingVertical: 10,
     paddingHorizontal: 18,
-    borderRadius: radii.full,
-    borderWidth: 1,
+    borderRadius: radii.md,
+    borderWidth: borderWidths.sticker,
     borderColor: 'rgba(139, 92, 246, 0.4)',
     gap: spacing.sm,
   },

@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Image, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { colors, radii, spacing, typography } from '@/theme';
+import { borderWidths, colors, radii, spacing, typography } from '@/theme';
 import AppHeader from '@/components/ui/AppHeader';
 import AppButton from '@/components/ui/AppButton';
 import GlassCard from '@/components/ui/GlassCard';
@@ -117,10 +117,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     padding: spacing.lg,
     borderRadius: radii.xl,
-    borderWidth: 1,
+    borderWidth: borderWidths.sticker,
     borderColor: colors.border,
     borderCurve: 'continuous',
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
     gap: spacing.xs,
   },
   heroImage: {
@@ -130,10 +129,10 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   heroTitle: {
-    ...typography.h2,
+    ...typography.sectionHeadline,
+    fontSize: 22,
     textAlign: 'center',
     color: colors.text,
-    fontSize: 22,
     marginTop: spacing.xs,
   },
   heroDesc: {
@@ -145,11 +144,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
   },
   sectionHeading: {
-    ...typography.h3,
-    color: colors.text,
+    ...typography.sectionHeadline,
     fontSize: 18,
+    color: colors.amber,
     marginTop: spacing.sm,
-    marginBottom: spacing.xs,
   },
   ruleCard: {
     flexDirection: 'row',
@@ -161,7 +159,6 @@ const styles = StyleSheet.create({
     ...typography.h2,
     color: colors.amber,
     fontSize: 22,
-    fontWeight: '900',
   },
   ruleContent: {
     flex: 1,

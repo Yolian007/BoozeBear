@@ -1,17 +1,26 @@
 import React from 'react';
-import { View, Text, Pressable, StyleSheet, Image } from 'react-native';
+import {
+  View,
+  Text,
+  Pressable,
+  StyleSheet,
+  Image,
+  ImageSourcePropType,
+} from 'react-native';
 import { useRouter } from 'expo-router';
-import { colors, radii, spacing, typography } from '@/theme';
+import { borderWidths, colors, radii, spacing, typography } from '@/theme';
+
+type GameRoute = '/verdad-o-reto' | '/quien-es-mas' | '/yo-nunca';
 
 interface GameModeOption {
   title: string;
   tagline: string;
-  route: '/verdad-o-reto' | '/quien-es-mas' | '/yo-nunca';
+  route: GameRoute;
   themeColor: string;
   cardBg: string;
   badge: string;
   badgeBg: string;
-  image: any;
+  image: ImageSourcePropType;
 }
 
 const GAME_MODES: GameModeOption[] = [
@@ -47,6 +56,7 @@ const GAME_MODES: GameModeOption[] = [
   },
 ];
 
+/** Tarjeta de modo de juego estilo sticker: borde sólido 2px en color de acento, radio 12px, sin sombra. */
 export default function CategoryButtons() {
   const router = useRouter();
 
@@ -110,13 +120,12 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
     borderRadius: radii.xl,
-    borderWidth: 2.5,
+    borderWidth: borderWidths.sticker,
     borderCurve: 'continuous',
     minHeight: 125,
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
   },
   cardPressed: {
-    transform: [{ scale: 0.97 }, { translateY: 2 }],
+    transform: [{ scale: 0.97 }, { translateY: 1 }],
     opacity: 0.95,
   },
   contentCol: {
@@ -125,18 +134,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badge: {
-    paddingHorizontal: 10,
+    paddingHorizontal: spacing.sm,
     paddingVertical: 4,
-    borderRadius: radii.full,
+    borderRadius: radii.sm,
     alignSelf: 'flex-start',
     marginBottom: spacing.xs,
   },
   badgeText: {
     ...typography.badge,
     fontSize: 11,
-    fontWeight: '900',
     color: '#FFFFFF',
-    letterSpacing: 0.8,
   },
   badgeTextDark: {
     color: '#000000',
